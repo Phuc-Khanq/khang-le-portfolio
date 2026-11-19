@@ -37,6 +37,41 @@
   var app = null;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Smooth scrolling (Lenis, in scripts/vendor). A wheel or trackpad glides
+  // to a stop instead of stepping; touch keeps the phone's own scrolling,
+  // and the keyboard and scrollbar work as always. Off with reduced motion.
+  var LENIS = null;
+  function mountSmooth() {
+    if (reduceMotion || typeof window.Lenis !== 'function') return;
+    try {
+      LENIS = new window.Lenis({ autoRaf: true, lerp: 0.08 });
+    } catch (e) { LENIS = null; }
+  }
+
+  // An instant move — restoring a place, landing on the songs. Any glide in
+  // progress is dropped, so it can't carry the new page somewhere else.
+  function jumpTo(y) {
+    y = Math.max(0, Math.round(y));
+    if (LENIS) {
+      LENIS.resize();   // the page under it may have just changed height
+      LENIS.scrollTo(y, { immediate: true, force: true });
+    } else {
+      window.scrollTo(0, y);
+    }
+  }
+
+  // A visible glide — the logo back to the top, "songs" from the landing.
+  function glideTo(y) {
+    y = Math.max(0, Math.round(y));
+    if (reduceMotion) return jumpTo(y);
+    if (LENIS) {
+      LENIS.resize();
+      LENIS.scrollTo(y, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+
   // WebGL ripple on tile hover. Off — the photographs read better still.
   // Flip to true to bring it back; scripts/gl.js is still loaded.
   var ENABLE_GL = false;
@@ -451,7 +486,9 @@
     // track eases toward where the scroll says it should be, so every
     // frame moves a little. WALL_EASE is the dial: higher is tighter and
     // more literal, lower is floatier and lags further behind.
-    var WALL_EASE = 0.11;
+    // With smooth scrolling on, the scroll itself already glides, so the
+    // track follows it exactly instead of easing a second time.
+    var WALL_EASE = LENIS ? 1 : 0.11;
     var current = 0;
     var raf = null;
 
@@ -541,7 +578,7 @@
       stage.scrollLeft = 0;
       var b = tile.getBoundingClientRect();
       if (isPinned() && b.left >= 0 && b.right <= window.innerWidth) return;   // already in view
-      window.scrollTo(0, Math.round(api.yFor(tile)));
+      jumpTo(api.yFor(tile));
     });
 
     // Sideways: a trackpad swipe, or shift + wheel on a mouse, runs the
@@ -552,15 +589,28 @@
       var at = along();
       return at >= -1 && at <= distance + 1;
     }
+    // where the page is heading (with smooth scrolling, a little ahead of
+    // where it is)
+    function heading() { return (LENIS ? LENIS.targetScroll : window.pageYOffset) - docTop(wall); }
     function runs(move) {
-      var at = along();
+      var at = heading();
       return !((move < 0 && at <= 0) || (move > 0 && at >= distance));
     }
     // never past either end of the wall, however hard the flick
     function within(move) {
-      var at = along();
+      var at = heading();
       return Math.max(-at, Math.min(distance - at, move));
     }
+    function moveWall(by, immediate) {
+      if (!by) return;
+      // programmatic: false makes each swipe add to where the glide is
+      // heading, the way wheel turns do, instead of restarting from where
+      // the page happens to be mid-glide
+      if (LENIS) LENIS.scrollTo(LENIS.targetScroll + by, immediate ? { immediate: true, force: true } : { programmatic: false });
+      else window.scrollBy(0, by);
+    }
+    // sideways gestures here are the wall's, not the smooth scroller's
+    stage.setAttribute('data-lenis-prevent-horizontal', '');
 
     stage.addEventListener('wheel', function (e) {
       var dx = e.deltaX, dy = e.deltaY;
@@ -570,7 +620,7 @@
       var move = dx * unit;
       if (!runs(move)) return;
       e.preventDefault();
-      window.scrollBy(0, within(move));
+      moveWall(within(move), false);
     }, { passive: false });
 
     // A finger dragged sideways on a touch-screen laptop does the same.
@@ -593,7 +643,7 @@
       touch.x = t.clientX; touch.y = t.clientY;
       if (!runs(dx)) return;
       if (e.cancelable) e.preventDefault();
-      window.scrollBy(0, within(dx));
+      moveWall(within(dx), true);
     }, { passive: false });
     ['touchend', 'touchcancel'].forEach(function (type) {
       stage.addEventListener(type, function () { touch = null; }, { passive: true });
@@ -1455,7 +1505,7 @@
     if (route.name === 'home') lastSong = null;
 
     if (st && typeof st.y === 'number' && st.hash === location.hash) {
-      window.scrollTo(0, st.y);
+      jumpTo(st.y);
       if (WALL) WALL.snap();
       return { how: 'restored' };
     }
@@ -1473,7 +1523,7 @@
       return { how: 'anchor', tile: from ? songTile(from) : null };
     }
 
-    window.scrollTo(0, 0);
+    jumpTo(0);
     return { how: 'top' };
   }
 
@@ -1503,9 +1553,9 @@
     if (y == null) return;
     y = Math.max(0, Math.round(y));
     if (smooth && !reduceMotion) {
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      glideTo(y);
     } else {
-      window.scrollTo(0, y);
+      jumpTo(y);
       if (WALL) WALL.snap();
     }
   }
@@ -1598,7 +1648,7 @@
         focusQuietly(app.querySelector('.work .sec-head h2'));
       } else {
         document.title = HOME_TITLE;
-        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        glideTo(0);
       }
     });
   }
@@ -1641,6 +1691,7 @@
     try { sessionStorage.setItem('kl:intro', '1'); } catch (e) {}
 
     introRunning = true;
+    if (LENIS) LENIS.stop();
     document.body.classList.add('intro-open');
 
     var swapTimer = setTimeout(function () {
@@ -1658,6 +1709,7 @@
       clearTimeout(endTimer);
       events.forEach(function (t) { window.removeEventListener(t, skip); });
       introRunning = false;
+      if (LENIS) LENIS.start();
       document.body.classList.remove('intro-open');
       if (intro.parentNode) intro.parentNode.removeChild(intro);
       // the ID file waits for this before it starts writing
@@ -1958,6 +2010,7 @@
     box.classList.add('is-open');
     box.setAttribute('aria-hidden', 'false');
     setInert(true);
+    if (LENIS) LENIS.stop();
     var close = box.querySelector('.lightbox__close');
     var land = function () { try { close.focus({ preventScroll: true }); } catch (e) { close.focus(); } };
     land();
@@ -1978,6 +2031,7 @@
     box.classList.remove('is-open');
     box.setAttribute('aria-hidden', 'true');
     setInert(false);
+    if (LENIS && !introRunning) LENIS.start();
     var opener = LB.opener;
     LB.opener = null;
     if (restore !== false && opener && document.contains(opener)) {
@@ -2168,6 +2222,7 @@
       try { history.replaceState(history.state, '', '#/'); } catch (e) { location.replace('#/'); }
     }
 
+    mountSmooth();
     mountHistory();
 
     // the bar's height, for pages whose ground starts right under it

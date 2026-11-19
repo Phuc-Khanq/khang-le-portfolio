@@ -3,6 +3,7 @@
 window.KLMedia = {
   base: 'art/',
   images: {
+    'avatar': { w: 2576, h: 1717, ratio: 1.5003, orient: 'landscape', lqip: 'data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JaQAAUcbw/4R9+mIAAP511+hkzt+l8Bg0jcbV3DX5tbJwWUPlXtSC0Aj+C8aNlgcZhQCQuWgAAA==' },
     'cover-anhtunoisang': { w: 1280, h: 720, ratio: 1.7778, orient: 'landscape', lqip: 'data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABwAwCdASoYAA4ALrV2u12jqampiYC0S0gABc65ck72e2maoAAA/vhS+YTvKMBIaINiReJ0Y7k+GWiSrZM489mx+PAAAA==' },
     'cover-ca-phe': { w: 1280, h: 720, ratio: 1.7778, orient: 'landscape', lqip: 'data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoYAA4APu1iqU2ppaQiMAgBMB2JaQAAXywXxky8Pt8pG/ToxfAAAP7nVkGQENZ2SnTKQYIb4spTpAsKWZlKSEuqP76CuH8EZI1VvcjdjCLRZGqrnxdjxAUN/ra+13SeHqldtu3VUwWX/JW8nZ3YkXLwbwM/rleo07UeviccAAA=' },
     'cover-cu-di-tim': { w: 1280, h: 720, ratio: 1.7778, orient: 'landscape', lqip: 'data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JaQAAW/Gf2b0pcAD+7yf+yDlRv6WFy/qbu6WNR6dRhrMR9GYYInnQWcwq+BPex4VHQs47jOh+PZ7iWwp2p2LjTS38RAxbgjqYtFAAAAA=' },
@@ -18,5 +19,6 @@ window.KLMedia = {
     'cover-thuong-hai-hoa-le': { w: 1280, h: 720, ratio: 1.7778, orient: 'landscape', lqip: 'data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoYAA4APu1mqk2ppaQiMAgBMB2JaQAAXDPqZUhnYzDiCAAA/vGAeEiwgg5GZJ7RhBwjYUWE4Sfy9PEhg7YAIK0x0ecJaQ6OpVvr+gxyFwrCeoNCgw7SPJv/iMBvsLwehvCXzL8W8soC3lph2AAAAA==' },
     'cover-thuong-hai-hoa-le-2025': { w: 1280, h: 720, ratio: 1.7778, orient: 'landscape', lqip: 'data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JaQAAWyX+2PhCwgr0QAD+8qjlE81o13N+5fZbqesHC1HCYWfZo6yNoEXjfQ25+79EC7nWp9ZGbMkNUXoFhBqvJGHeWAAA' },
     'cover-ye': { w: 1280, h: 720, ratio: 1.7778, orient: 'landscape', lqip: 'data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JaQAAUWSWVaO3j/9/qAAA/sv+z1FdcDEV3XhbfmCNWEqdeteJRo6p6TxOjwvB/mvr0RtSvu1byDmNwcAAAA==' },
-  }
+  },
+  file: {"id":"avatar","ht":"ht/avatar.webp?v=64660d09","color":"ht/avatar.color.webp?v=64660d09","w":640,"h":800}
 };

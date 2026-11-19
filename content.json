@@ -36,6 +36,12 @@
     "statement": "Artist, producer, engineer. Moody, atmospheric, introspective. Every sound has a purpose.",
     "_file": "The photocopied ID file to the right of your name. portrait is a photo id from artwork/ — a straight-on face against a plain wall works best. focus is where your face sits in that photo: [percent from the left, percent from the top]. zoom 1 uses the full width of the photo; higher crops tighter. The build turns it into a halftone photocopy for you. sinceYear: the year you started making music — fill it in and the label reads 'artist since 2019'. The handwritten notes copy the song in nowPlaying (its title, who's featured, its length, track and release), so they change when you change nowPlaying. photoNote is the note with the arrow pointing at you. The handwriting is a placeholder font until you send scans of your own. Delete the whole file block and the name takes the full width again.",
     "file": {
+      "portrait": "avatar",
+      "focus": [
+        53,
+        41
+      ],
+      "zoom": 2.4,
       "label": "KHANG LE",
       "role": "artist",
       "sinceYear": null,
@@ -610,6 +616,7 @@
   "stills": [],
   "about": {
     "_headshot": "An image id, same rule as everywhere else: drop a photo in artwork/ and use its filename. Currently pointing at the closest portrait from the album shoot — replace it with a real headshot when you have one.",
+    "headshot": "avatar",
     "title": "i'm khang",
     "handleLine": "releasing as",
     "paragraphs": [

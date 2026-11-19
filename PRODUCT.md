@@ -41,7 +41,7 @@ Updated with each release. Khang edits only `content.json`; the build (`npm run 
 ## Evidence on Hand
 
 - Song artwork: each song's own YouTube thumbnail (16:9, title lettered in), saved as `artwork/cover-<slug>.jpg`.
-- 19 photographs from a shoot for the next release. They are off the site and out of GitHub until that release; kept in `next-release/`. The ID file and About portrait are hidden until there's a photo that isn't for that release.
+- 19 photographs from a shoot for the next release. They are off the site and out of GitHub until that release; kept in `next-release/`. His avatar, `artwork/avatar.jpg` (a stage photo, singing), is the ID-file portrait and the About photo.
 - 15 released songs with Spotify, Apple Music and YouTube links (YouTube channel @khxngLX). He chose not to show xmas foreva.
 - Credits, release dates and ℗ lines for every song, taken from Apple Music.
 - His studio setup as he described it: Ableton Live, Antares Auto-Tune on vocals.

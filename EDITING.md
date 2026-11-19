@@ -192,14 +192,15 @@ Old `#/project/…` links still work and turn into `#/song/…` addresses.
 ## The ID file on the main page
 
 The photocopied portrait beside your name is `hero.file` in `content.json`.
-It's hidden right now: its photo was from the shoot for the next release. It
-comes back as soon as `portrait` points at a photo again. The build turns the
+Its photo is your avatar, `artwork/avatar.jpg` — the same photo is the
+picture on the About page (`about.headshot`). To change your avatar, replace
+that file (keep the name `avatar.jpg`) and run the build. The build turns the
 photo into the halftone for you — you only point at it:
 
 ```json
-"portrait": "dsc9975",
-"focus": [41, 37],
-"zoom": 2.6,
+"portrait": "avatar",
+"focus": [53, 41],
+"zoom": 2.4,
 ```
 
 - **`portrait`** — a photo id from `artwork/`, same rule as everywhere. A

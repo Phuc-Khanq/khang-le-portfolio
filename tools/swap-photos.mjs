@@ -76,12 +76,29 @@ console.log(bold('\n  Moving the photo-shoot pictures to next-release/\n'));
 if (git('--version').status !== 0) stop('Git isn\'t installed or isn\'t on PATH.');
 
 // ---- 1. the photos leave the site (moved, not deleted) ------------------
+// Anything content.json still uses stays: the song covers, the avatar, and
+// any photo added after the shoot ones. Everything else in artwork/ goes.
+const idFor = f => path.basename(f, path.extname(f)).replace(/^_+/, '').toLowerCase();
+const keep = new Set();
+try {
+  const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'content.json'), 'utf8'));
+  const add = id => { if (typeof id === 'string' && id) keep.add(id.toLowerCase()); };
+  (c.songs || []).forEach(s => add(s.img));
+  (c.stills || []).forEach(s => add(s.img));
+  (c.merch?.items || []).forEach(m => add(m.img));
+  add(c.about?.headshot);
+  add(c.hero?.file?.portrait);
+} catch (e) {
+  stop('Couldn\'t read content.json, so nothing was moved.', e.message);
+}
+const kept = f => keep.has(idFor(f)) || f.toLowerCase().startsWith('cover-');
+
 let moved = 0;
 
 const ARTWORK = path.join(ROOT, 'artwork');
 if (fs.existsSync(ARTWORK)) {
   for (const f of fs.readdirSync(ARTWORK)) {
-    if (f.toLowerCase().startsWith('cover-')) continue;          // song covers stay
+    if (kept(f)) continue;                                       // still on the site
     stash(path.join(ARTWORK, f), path.join(NEXT, 'photos'));
     moved++;
   }
@@ -92,18 +109,20 @@ for (const sub of ['sm', 'lg']) {
   const d = path.join(ART, sub);
   if (!fs.existsSync(d)) continue;
   for (const f of fs.readdirSync(d)) {
-    if (f.toLowerCase().startsWith('cover-')) continue;
+    if (kept(f)) continue;
     stash(path.join(d, f), path.join(NEXT, 'web-copies', sub));
     moved++;
   }
 }
-if (fs.existsSync(path.join(ART, 'ht'))) {                        // the photocopied ID print
-  stash(path.join(ART, 'ht'), path.join(NEXT, 'web-copies'));
+const HT = path.join(ART, 'ht');                                   // the photocopied ID print
+for (const f of fs.existsSync(HT) ? fs.readdirSync(HT) : []) {
+  if (keep.has(f.split('.')[0].toLowerCase())) continue;          // the current avatar's print
+  stash(path.join(HT, f), path.join(NEXT, 'web-copies', 'ht'));
   moved++;
 }
 for (const f of fs.existsSync(ART) ? fs.readdirSync(ART) : []) {
   // per-photo notes (dsc9303.json…) and the old manifest; the cursor stays
-  if (f.endsWith('.json') && !f.toLowerCase().startsWith('cover-')) {
+  if (f.endsWith('.json') && !kept(f)) {
     stash(path.join(ART, f), path.join(NEXT, 'web-copies'));
     moved++;
   }

@@ -32,6 +32,12 @@ window.KLContent = {
     },
     "statement": "Artist, producer, engineer. Moody, atmospheric, introspective. Every sound has a purpose.",
     "file": {
+      "portrait": "avatar",
+      "focus": [
+        53,
+        41
+      ],
+      "zoom": 2.4,
       "label": "KHANG LE",
       "role": "artist",
       "sinceYear": null,
@@ -601,6 +607,7 @@ window.KLContent = {
   },
   "stills": [],
   "about": {
+    "headshot": "avatar",
     "title": "i'm khang",
     "handleLine": "releasing as",
     "paragraphs": [
