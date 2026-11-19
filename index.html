@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- The intro plays once per visit, and only on the landing page. This
+       decides before anything paints, so other pages never flash it. -->
+  <script>
+    (function () {
+      var h = location.hash, landing = !h || h === '#' || h === '#/', seen = false;
+      try { seen = sessionStorage.getItem('kl:intro') === '1'; } catch (e) {}
+      if (!landing || seen) document.documentElement.classList.add('no-intro');
+    })();
+  </script>
+
+  <!-- build:head:start — generated from content.json, do not edit by hand -->
+  <title>khxngLX — artist, producer, engineer</title>
+  <meta name="description" content="khxngLX (Khang Le), released as Khuc Phang: artist, producer and engineer. Hip hop, indie, experimental. Moody, atmospheric, introspective.">
+  <meta property="og:title" content="khxngLX">
+  <meta property="og:description" content="khxngLX (Khang Le), released as Khuc Phang: artist, producer and engineer. Hip hop, indie, experimental. Moody, atmospheric, introspective.">
+  <meta property="og:type" content="website">
+    <!-- build:head:end -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Playfair for the wordmark only; Archivo (one variable file, width
+       and weight axes) for headings and reading; Plex Mono for file
+       metadata; Grape Nuts stands in for handwriting until real scans
+       replace it. All four carry Vietnamese accents. -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@700&family=Grape+Nuts&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <a class="skip" href="#app">skip to content</a>
+
+  <!-- ============ INTRO ============
+       Static markup rather than JS-built, so it paints on the first
+       frame and the site never flashes behind it. Only the two letters
+       that change carry the accent colour. -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <p class="intro__word">
+      <!-- build:intro:start — generated from content.json, do not edit by hand -->
+      <span class="g">k</span><span class="g">h</span><span class="g g--swap" style="--n:0"><i>a</i><i>x</i></span><span class="g">n</span><span class="g">g</span><span class="g">L</span><span class="g g--swap" style="--n:1"><i>E</i><i>X</i></span>
+    <!-- build:intro:end -->
+    </p>
+  </div>
+
+  <!-- ============ FIXED CHROME ============ -->
+  <header class="top">
+    <!-- build:mark:start -->
+    <a class="mark" href="#/" data-magnetic aria-label="khxngLX — home">khxngLX</a>
+    <!-- build:mark:end -->
+    <nav>
+      <ul>
+        <!-- build:nav:start — generated from content.json, do not edit by hand -->
+        <li><a href="#/songs"  data-nav="songs"  data-magnetic>songs</a></li>
+        <li><a href="#/about"  data-nav="about"  data-magnetic>about</a></li>
+    <!-- build:nav:end -->
+      </ul>
+    </nav>
+
+    <!-- build:cart:start — generated from content.json, do not edit by hand -->
+    <!-- merch.show is false in content.json: no shop, no cart -->
+    <!-- build:cart:end -->
+  </header>
+
+  <!-- ============ ROUTED CONTENT ============ -->
+  <main id="app"></main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot">
+    <!-- build:foot:start — generated from content.json, do not edit by hand -->
+    <span>made with intention</span>
+    <span><a href="mailto:khang.le@ufl.edu">khang.le@ufl.edu</a> &middot; <a href="https://www.instagram.com/dr.khxng/" target="_blank" rel="noopener noreferrer">@dr.khxng</a></span>
+    <span>&copy; <span id="year">2026</span> khxngLX &middot; khang LE</span>
+    <!-- build:foot:end -->
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="photo">
+    <button class="lightbox__close" type="button" aria-label="close photo">
+      <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M4 4.2 14 13.8M14 4.2 4 13.8"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__prev" type="button" aria-label="previous photo">
+      <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M11.2 3.6 5.8 9l5.4 5.4"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__next" type="button" aria-label="next photo">
+      <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M6.8 3.6 12.2 9l-5.4 5.4"/></svg>
+    </button>
+    <div class="lightbox__stage"></div>
+    <p class="lightbox__caption" aria-live="polite"></p>
+  </div>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script src="scripts/content.js"></script>
+  <script src="scripts/media.js"></script>
+  <script src="scripts/cart.js"></script>
+  <script src="scripts/art.js"></script>
+  <script src="scripts/gl.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
