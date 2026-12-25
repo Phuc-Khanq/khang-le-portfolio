@@ -7,7 +7,7 @@ window.KLContent = {
     "tagline": "artist, producer, engineer",
     "description": "khxngLX (Khang Le), released as Khuc Phang: artist, producer and engineer. Hip hop, indie, experimental. Moody, atmospheric, introspective.",
     "email": "khang.le@ufl.edu",
-    "phone": "+1 352 494 4349",
+    "phone": "",
     "footerNote": "made with intention",
     "releasedAs": "Khuc Phang"
   },
