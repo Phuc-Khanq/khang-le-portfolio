@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mascot preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{margin:0;height:100%;background:#e7e5e2;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">
+{ "imports": {
+  "three": "../node_modules/three/build/three.module.js",
+  "three/addons/": "../node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script type="module">
+// A turnaround of the mascot for review: ?view=turn|bust & hoodie=white|black
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const q = new URLSearchParams(location.search);
+const view = q.get('view') || 'turn';
+const dark = q.get('hoodie') === 'black';
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.setClearColor('#e7e5e2');
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+scene.add(new THREE.HemisphereLight('#fffaf2', '#b9b4ac', 0.9));
+const key = new THREE.DirectionalLight('#fff4e6', 2.2); key.position.set(2.2, 4, 3.2); scene.add(key);
+const rim = new THREE.DirectionalLight('#dfe8ff', 1.1); rim.position.set(-3, 2.5, -3); scene.add(rim);
+
+const C = {
+  skin: '#f1e9df', hair: '#151414', hoodie: dark ? '#1c1c1e' : '#f0eee9', bow: '#c41e2a', shorts: dark ? '#efede8' : '#1a1a1c',
+  leg: '#f1e9df', prosthetic: '#2448d8', socks: '#f3f1ec', shoes: '#c41e2a', chain: '#d8dce2', earrings: '#d8dce2',
+  pendant: '#c41e2a', star: '#fbfbfa', eye_open: '#ffffff', eye_lens: '#1f3cc9', pupil: '#0b0b0c',
+};
+function material(name) {
+  const c = new THREE.Color(C[name] || '#ffffff');
+  const base = { color: c, vertexColors: true };
+  switch (name) {
+    case 'skin': case 'leg': return new THREE.MeshPhysicalMaterial({ ...base, roughness: 0.52, sheen: 0.35, sheenColor: new THREE.Color('#ffd9c9'), sheenRoughness: 0.6 });
+    case 'hair': return new THREE.MeshPhysicalMaterial({ ...base, roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.5, sheen: 0.4, sheenColor: new THREE.Color('#6b6b78'), sheenRoughness: 0.35 });
+    case 'hoodie': case 'shorts': case 'socks': {
+      // fabric: the sheen is a lighter tint of the cloth's own colour, so black stays black
+      const sc = c.clone().lerp(new THREE.Color('#ffffff'), c.getHSL({}).l < 0.3 ? 0.18 : 0.6);
+      return new THREE.MeshPhysicalMaterial({ ...base, roughness: 0.92, sheen: 1, sheenColor: sc, sheenRoughness: 0.55 });
+    }
+    case 'bow': return new THREE.MeshPhysicalMaterial({ ...base, roughness: 0.6, sheen: 0.8, sheenColor: new THREE.Color('#ff8a8a'), sheenRoughness: 0.5 });
+    case 'shoes': return new THREE.MeshPhysicalMaterial({ ...base, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 });
+    case 'prosthetic': return new THREE.MeshPhysicalMaterial({ ...base, metalness: 0.75, roughness: 0.28, clearcoat: 0.6 });
+    case 'chain': case 'earrings': return new THREE.MeshPhysicalMaterial({ ...base, metalness: 1, roughness: 0.22 });
+    case 'pendant': return new THREE.MeshPhysicalMaterial({ ...base, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08 });
+    case 'pupil': return new THREE.MeshPhysicalMaterial({ ...base, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.03 });
+    case 'eye_open': case 'eye_lens': return new THREE.MeshPhysicalMaterial({ ...base, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04 });
+    case 'star': return new THREE.MeshPhysicalMaterial({ ...base, roughness: 0.35, clearcoat: 0.6 });
+    default: return new THREE.MeshStandardMaterial(base);
+  }
+}
+
+const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+const gltf = await loader.loadAsync('../media/mascot/mascot.glb');
+const fig = gltf.scene;
+fig.traverse((o) => { if (o.isMesh) o.material = material(o.name); });
+scene.add(fig);
+// a soft floor shadow
+const sh = document.createElement('canvas'); sh.width = sh.height = 256;
+const g = sh.getContext('2d'); const rg = g.createRadialGradient(128, 128, 10, 128, 128, 128);
+rg.addColorStop(0, 'rgba(40,34,28,0.45)'); rg.addColorStop(1, 'rgba(40,34,28,0)'); g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sh), transparent: true, depthWrite: false }));
+shadow.position.y = 0.002; scene.add(shadow);
+
+const cam = new THREE.PerspectiveCamera(24, 1, 0.05, 50);
+renderer.setScissorTest(true);
+const panels = view === 'bust'
+  ? [{ a: 0.42, y: 1.5, d: 2.0, fov: 26 }, { a: 0, y: 1.5, d: 2.0, fov: 26 }]
+  : [{ a: 0 }, { a: Math.PI / 4 }, { a: Math.PI / 2 }, { a: Math.PI }];
+const pw = W / panels.length;
+panels.forEach((p, i) => {
+  cam.aspect = pw / H; cam.fov = p.fov || 24; cam.updateProjectionMatrix();
+  const d = p.d || 6.0, ty = p.y || 1.02;
+  cam.position.set(Math.sin(p.a) * d, ty + (view === 'bust' ? 0.05 : 0.25), Math.cos(p.a) * d);
+  cam.lookAt(0, ty, 0);
+  renderer.setViewport(i * pw, 0, pw, H); renderer.setScissor(i * pw, 0, pw, H);
+  renderer.render(scene, cam);
+});
+window.__ready = true;
+</script>
+</body>
+</html>

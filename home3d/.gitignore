@@ -1,0 +1,8 @@
+node_modules
+dist
+*.blend
+*.blend1
+blender/in/
+*.tsbuildinfo
+.vite
+*.log

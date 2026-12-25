@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#888}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+// Turntable viewer for checking a generated model: ?model=/path.glb&yaw=0&pitch=0&dist=3&ortho=1&grid=1
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(q.get('bg') || '#8a8d91');
+const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.85;
+scene.add(new THREE.HemisphereLight('#ffffff', '#404040', 1.15));
+const key = new THREE.DirectionalLight('#ffd9c6', 2.35); key.position.set(5, 8, 5); scene.add(key);
+const fill = new THREE.DirectionalLight('#9fc6ff', 2.25); fill.position.set(-5, 4, -4); scene.add(fill);
+let cam; const eyes = [];
+// aim the camera and the eyes from a query string and draw one frame; view.mjs calls this once per angle
+window.__view = (qs) => {
+  const v = new URLSearchParams(qs), n = (k, d) => +(v.get(k) || d), rad = THREE.MathUtils.degToRad;
+  const yaw = rad(n('yaw', 0)), pitch = rad(n('pitch', 0)), dist = n('dist', 3.2), tx = n('tx', 0), ty = n('ty', 0), tz = n('tz', 0);
+  if (v.get('ortho')) { const h = n('h', 2.1); cam = new THREE.OrthographicCamera(-h * W / H / 2, h * W / H / 2, h / 2, -h / 2, 0.01, 50); }
+  else cam = new THREE.PerspectiveCamera(n('fov', 23), W / H, 0.01, 50);
+  cam.position.set(tx + Math.sin(yaw) * Math.cos(pitch) * dist, ty + Math.sin(pitch) * dist, tz + Math.cos(yaw) * Math.cos(pitch) * dist);
+  cam.lookAt(tx, ty, tz);
+  // ?gx=15&gy=-5 turns the eyeballs (degrees) the way the page's mouse-follow does
+  for (const e of eyes) { e.o.rotation.copy(e.rest); e.o.rotation.y += rad(n('gx', 0)); e.o.rotation.x += rad(n('gy', 0)); }
+  renderer.render(scene, cam);
+};
+if (q.get('grid')) { const g = new THREE.GridHelper(2, 20, '#ff0000', '#ffffff'); g.rotation.x = Math.PI / 2; g.position.z = -0.9; g.material.depthTest = false; g.renderOrder = 9; scene.add(g); }
+new GLTFLoader().load(q.get('model'), (gltf) => {
+  scene.add(gltf.scene);
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    if (q.get('albedo')) o.material = new THREE.MeshBasicMaterial({ map: o.material.map || null, color: o.material.map ? 0xffffff : o.material.color, side: THREE.DoubleSide });
+    // clay=1: shape only, grey, no textures (the eye cut-out stays), to see bumps and stray pieces
+    else if (q.get('clay')) { const m = o.material; o.visible = !/^(sticker|lens|etch|shade|glint)/.test(o.name); o.material = new THREE.MeshStandardMaterial({ color: '#b9b4ae', roughness: 0.75, alphaMap: null, map: null, normalMap: q.get('clay') === '2' ? m.normalMap : null, side: m.side }); }
+    else {
+      if (o.material.map) o.material.map.anisotropy = 8;
+      // same as the page: the body's eye openings are an alpha cut-out, not a blend
+      o.material.vertexColors = false;
+      if (/^(lens|etch|shade|glint)/.test(o.name)) { o.material.depthWrite = false; o.renderOrder = o.name.startsWith('lens') ? 3 : 2; }
+      else if (o.material.transparent && !o.name.startsWith('sticker')) { o.material.transparent = false; o.material.alphaTest = 0.5; o.material.depthWrite = true; }
+    }
+  });
+  // ?eyeR=/x.png&glowR=/y.png try another picture on his left eye, &add=/part.glb adds a part, &hide=name hides one
+  const tex = (u) => { const t = new THREE.TextureLoader().load(u, () => { waiting--; ready(); }); waiting++; t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  let waiting = 1; const ready = () => { if (!waiting) { window.__view(location.search); window.__done = true; } };
+  gltf.scene.traverse((o) => {
+    if (q.get('hide') && o.name === q.get('hide')) o.visible = false;
+    if (o.name === 'eye-R' && q.get('eyeR')) { const m = o.material = o.material.clone(); m.map = tex(q.get('eyeR')); if (q.get('glowR')) { m.emissive.set('#fff'); m.emissiveMap = tex(q.get('glowR')); } }
+  });
+  if (q.get('add')) { waiting++; new GLTFLoader().load(q.get('add'), (g) => { scene.add(g.scene); waiting--; ready(); }); }
+  gltf.scene.traverse((o) => { if (/^eye-/.test(o.name)) eyes.push({ o, rest: o.rotation.clone() }); });
+  if (q.get('albedo')) { scene.background = new THREE.Color('#00ff00'); renderer.toneMapping = THREE.NoToneMapping; }
+  waiting--; ready();
+}, undefined, (e) => { console.error(e); window.__done = 'error'; });
+</script></body></html>

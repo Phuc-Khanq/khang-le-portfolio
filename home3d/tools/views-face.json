@@ -1,0 +1,10 @@
+{
+  "front": "yaw=0&ty=0.25&dist=2.6",
+  "q34-right": "yaw=35&ty=0.25&dist=2.6",
+  "q34-left": "yaw=-40&ty=0.25&dist=2.6",
+  "side-left": "yaw=-80&ty=0.2&dist=2.4",
+  "eyes": "yaw=0&ty=0.485&dist=1.15",
+  "eyes-look-left": "yaw=0&ty=0.485&dist=1.15&gx=-15",
+  "eyes-look-right-down": "yaw=0&ty=0.485&dist=1.15&gx=15&gy=-8",
+  "eyes-30": "yaw=30&ty=0.485&dist=1.15"
+}

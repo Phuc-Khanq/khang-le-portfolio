@@ -1,0 +1,368 @@
+{
+  "_readme": "Khang's character (Meshy, simplified by prep-model.mjs). Coordinates are the model's own glTF units (y up, facing +z). Spots are where each sticker lands: p is a point outside the surface, c the point it is seen from (front spots look straight down -z).",
+  "source": "../in/khang/bust-60k.glb",
+  "glb": "../in/khang/bust-refined.glb",
+  "scale": 1.0,
+  "eyeLine": [
+    0,
+    0.278,
+    0.36
+  ],
+  "headCenter": [
+    0,
+    0.24,
+    0.0
+  ],
+  "body": true,
+  "baseColorSize": 4096,
+  "otherTextureSize": 2048,
+  "eye": {
+    "type": "cutout",
+    "mask": "khang/eyemask-clean",
+    "depth": [
+      0.33,
+      0.445
+    ],
+    "radius": 0.1,
+    "inset": -0.002,
+    "iris": 0.038,
+    "pupil": 0.0145,
+    "roughness": 0.16,
+    "colors": {
+      "sclera": [
+        246,
+        226,
+        206
+      ],
+      "iris": [
+        122,
+        78,
+        48
+      ],
+      "irisRim": [
+        46,
+        26,
+        16
+      ],
+      "pupil": [
+        8,
+        6,
+        6
+      ]
+    },
+    "patches": [
+      {
+        "note": "a stud painted on the right cheek; the real stud is on the left ear",
+        "from": [
+          -1.0,
+          0.13,
+          0.17
+        ],
+        "dir": [
+          1,
+          0,
+          0
+        ],
+        "r": 0.027,
+        "at": [
+          -0.267,
+          0.13,
+          0.17
+        ]
+      },
+      {
+        "note": "a black shard painted at the right hairline",
+        "at": [
+          0.269,
+          0.455,
+          0.298
+        ],
+        "r": 0.024
+      },
+      {
+        "note": "a pale flake painted under the left ear",
+        "at": [
+          -0.221,
+          0.032,
+          0.133
+        ],
+        "r": 0.042
+      },
+      {
+        "note": "a brown spot on the left cheek, under the lens",
+        "at": [
+          0.174,
+          0.178
+        ],
+        "r": 0.014
+      }
+    ],
+    "maskSource": "khang/eyemask"
+  },
+  "parts": {
+    "skin": "body",
+    "hair": "body",
+    "shirt": "body"
+  },
+  "stickerBase": 0.09,
+  "grow": {
+    "face": 1.0,
+    "shirt": 1.35
+  },
+  "spots": {
+    "forehead": {
+      "p": [
+        -0.008,
+        0.395,
+        1.5
+      ],
+      "c": [
+        -0.008,
+        0.395,
+        0.0
+      ]
+    },
+    "forehead-left": {
+      "p": [
+        -0.14,
+        0.47,
+        1.5
+      ],
+      "c": [
+        -0.14,
+        0.47,
+        0.0
+      ]
+    },
+    "forehead-right": {
+      "p": [
+        0.14,
+        0.47,
+        1.5
+      ],
+      "c": [
+        0.14,
+        0.47,
+        0.0
+      ]
+    },
+    "temple-left": {
+      "p": [
+        -0.6,
+        0.42,
+        0.5
+      ],
+      "c": [
+        0.0,
+        0.4,
+        0.0
+      ]
+    },
+    "temple-right": {
+      "p": [
+        0.6,
+        0.42,
+        0.5
+      ],
+      "c": [
+        0.0,
+        0.4,
+        0.0
+      ]
+    },
+    "cheekbone-left": {
+      "p": [
+        -0.245,
+        0.165,
+        1.5
+      ],
+      "c": [
+        -0.245,
+        0.165,
+        0.0
+      ]
+    },
+    "cheekbone-right": {
+      "p": [
+        0.245,
+        0.165,
+        1.5
+      ],
+      "c": [
+        0.245,
+        0.165,
+        0.0
+      ]
+    },
+    "cheek-left": {
+      "p": [
+        -0.234,
+        0.101,
+        1.5
+      ],
+      "c": [
+        -0.234,
+        0.101,
+        0
+      ]
+    },
+    "cheek-right": {
+      "p": [
+        0.234,
+        0.101,
+        1.5
+      ],
+      "c": [
+        0.234,
+        0.101,
+        0
+      ]
+    },
+    "nose": {
+      "p": [
+        0.028,
+        0.178,
+        1.5
+      ],
+      "c": [
+        0.028,
+        0.178,
+        0
+      ]
+    },
+    "chin": {
+      "p": [
+        0.0,
+        -0.075,
+        1.5
+      ],
+      "c": [
+        0.0,
+        -0.075,
+        0.0
+      ]
+    },
+    "jaw-left": {
+      "p": [
+        -0.8,
+        0.03,
+        0.42
+      ],
+      "c": [
+        0,
+        0.03,
+        0.14
+      ]
+    },
+    "jaw-right": {
+      "p": [
+        0.8,
+        0.03,
+        0.42
+      ],
+      "c": [
+        0,
+        0.03,
+        0.14
+      ]
+    },
+    "ear-left": {
+      "p": [
+        -0.8,
+        0.24,
+        0.1
+      ],
+      "c": [
+        0.0,
+        0.24,
+        0.0
+      ]
+    },
+    "ear-right": {
+      "p": [
+        0.8,
+        0.24,
+        0.1
+      ],
+      "c": [
+        0.0,
+        0.24,
+        0.0
+      ]
+    },
+    "neck": {
+      "p": [
+        0.04,
+        -0.2,
+        1.5
+      ],
+      "c": [
+        0.04,
+        -0.2,
+        0.0
+      ],
+      "on": "shirt"
+    },
+    "chest": {
+      "p": [
+        -0.24,
+        -0.6,
+        1.5
+      ],
+      "c": [
+        -0.24,
+        -0.6,
+        0.0
+      ],
+      "on": "shirt"
+    },
+    "side-left": {
+      "p": [
+        -0.8,
+        0.2,
+        0.38
+      ],
+      "c": [
+        0,
+        0.2,
+        0.12
+      ]
+    },
+    "side-right": {
+      "p": [
+        0.8,
+        0.2,
+        0.42
+      ],
+      "c": [
+        0,
+        0.2,
+        0.14
+      ]
+    },
+    "neck-left": {
+      "p": [
+        -0.8,
+        -0.15,
+        0.2
+      ],
+      "c": [
+        0.0,
+        -0.15,
+        0.03
+      ]
+    }
+  },
+  "_spots_note": "temple-* sit under the hair on this model and ear-* in the ear bowl; side-*, neck-left and the moved cheeks/forehead are the clean skin.",
+  "glasses": {
+    "style": "silver"
+  },
+  "logo": {
+    "style": "gothic",
+    "size": 0.0285,
+    "at": [
+      0.2945,
+      0.331
+    ]
+  }
+}

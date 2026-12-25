@@ -39,3 +39,19 @@ Claude outputs/
 
 # Photos (and old history) kept for the next release — never published
 next-release/
+
+# Private working notes
+cook/
+
+# Version 2, in development: things made by the build, experiments and heavy model sources
+new-site/app.js
+new-site/spec/
+new-site/tasks/
+home3d/tools/_options/
+home3d/blender/in/
+*.tsbuildinfo
+
+# Claude Code's project notes and local settings: private working notes, never published
+CLAUDE.md
+CLAUDE.local.md
+.claude/

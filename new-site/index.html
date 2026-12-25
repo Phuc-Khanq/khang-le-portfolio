@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- build:head -->
+  <title>khxngLX · Khang Le</title>
+  <meta name="description" content="khxngLX (Khang Le), released as Khuc Phang: artist, producer and engineer. Hip hop, indie, experimental. Moody, atmospheric, introspective.">
+  <meta property="og:title" content="khxngLX · Khang Le">
+  <meta property="og:description" content="khxngLX (Khang Le), released as Khuc Phang: artist, producer and engineer. Hip hop, indie, experimental. Moody, atmospheric, introspective.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /build:head -->
+  <meta name="theme-color" content="#e7e5e2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@700&family=Grape+Nuts&family=Mansalva&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/site.css">
+  <script>
+    // Before anything paints: note reduced motion and whether WebGL exists,
+    // so the first frame is already the right version of the page.
+    (function () {
+      var d = document.documentElement;
+      try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('calm'); } catch (e) {}
+      try {
+        var c = document.createElement('canvas');
+        if (!(c.getContext('webgl2') || c.getContext('webgl'))) d.classList.add('no-gl');
+      } catch (e) { d.classList.add('no-gl'); }
+      if (/[?&]shot=/.test(location.search)) d.classList.add('shot');
+      // through the door from the home page: start in its dark, see src/door.js
+      try { if (sessionStorage.getItem('door') === 'museum') { d.classList.add('arriving'); sessionStorage.removeItem('door'); } } catch (e) {}
+      // the museum's own page is dark from the first paint
+      if (/\/works(\.html)?$/.test(location.pathname)) d.classList.add('at-museum');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="nav">
+    <a class="nav-mark" href="#/" aria-label="khxngLX, home">khxngLX</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#/" data-route="home">About</a>
+      <a href="#/works" data-route="works">Works</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <div class="loading" aria-hidden="true"><span></span></div>
+  <noscript>
+    <div class="noscript">
+      <!-- build:noscript -->
+      <h1>khxngLX</h1>
+      <p>khxngLX (Khang Le), released as Khuc Phang: artist, producer and engineer. Hip hop, indie, experimental. Moody, atmospheric, introspective. This site uses JavaScript for its 3D rooms; here are the songs.</p>
+      <h2>518 (album, 2025)</h2>
+      <ol><li><a href="https://www.youtube.com/watch?v=w94WJz-t3Fs">Năm Mười Tám (intro)</a></li><li><a href="https://www.youtube.com/watch?v=Wv7LUpoUMrM">Già Đi (with Kriss Ngo)</a></li><li><a href="https://www.youtube.com/watch?v=ZD-LGLygIRk">Hạt Cát</a></li><li><a href="https://www.youtube.com/watch?v=hd0buPPIIYM">Ye (interlude)</a></li><li><a href="https://www.youtube.com/watch?v=id8RdtHyoN8">Thượng Hải Hoa Lệ (2025 version) (with under the maple tree)</a></li><li><a href="https://www.youtube.com/watch?v=_znDyOLcegM">Nhớ Để Quên (with element50)</a></li><li><a href="https://www.youtube.com/watch?v=La9GK0LhyyQ">Cà Phê</a></li><li><a href="https://www.youtube.com/watch?v=pE81gNYayKA">gửi Thư cho em (with Minh Đạt)</a></li><li><a href="https://www.youtube.com/watch?v=cNmQT2jNDEQ">Life Goes On (interlude)</a></li><li><a href="https://www.youtube.com/watch?v=TgSIgZUAkiQ">Nói Không Nghe</a></li><li><a href="https://www.youtube.com/watch?v=QhpYIFs4_X0">Lights Out Freestyle</a></li><li><a href="https://www.youtube.com/watch?v=ctGsYy06NVM">Cứ Đi Tìm</a></li><li><a href="https://www.youtube.com/watch?v=sT2n7VUiYus">Mãi Là Anh Của Em</a></li><li><a href="https://www.youtube.com/watch?v=AWgU6zhfVAY">AnhTuNoiSang (with Kriss Ngo)</a></li></ol>
+      <h2>thượng hải hoa lệ (single, 2024)</h2>
+      <ol><li><a href="https://www.youtube.com/watch?v=aFbwzJrrcgo">thượng hải hoa lệ (with under the maple tree)</a></li></ol>
+      <!-- /build:noscript -->
+    </div>
+  </noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

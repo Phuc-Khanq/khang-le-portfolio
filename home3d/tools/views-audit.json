@@ -1,0 +1,18 @@
+{
+  "00-front": "yaw=0&ty=0.1&dist=5.2",
+  "01-q34-r": "yaw=40&ty=0.1&dist=5.2",
+  "02-side-r": "yaw=90&ty=0.1&dist=5.2",
+  "03-back-r": "yaw=140&ty=0.1&dist=5.2",
+  "04-back": "yaw=180&ty=0.1&dist=5.2",
+  "05-back-l": "yaw=220&ty=0.1&dist=5.2",
+  "06-side-l": "yaw=270&ty=0.1&dist=5.2",
+  "07-q34-l": "yaw=320&ty=0.1&dist=5.2",
+  "08-top": "yaw=0&pitch=60&ty=0.4&dist=4",
+  "09-under": "yaw=0&pitch=-35&ty=0.2&dist=3",
+  "10-face": "yaw=0&ty=0.42&dist=1.9",
+  "11-face-r": "yaw=45&ty=0.42&dist=1.9",
+  "12-face-l": "yaw=-45&ty=0.42&dist=1.9",
+  "13-ear-r": "yaw=90&ty=0.45&dist=1.7",
+  "14-ear-l": "yaw=-90&ty=0.45&dist=1.7",
+  "15-mouth": "yaw=0&ty=0.27&dist=1.0"
+}

@@ -1,0 +1,18 @@
+{
+  "a-glasses-L": "yaw=0&tx=-0.13&ty=0.48&dist=0.85",
+  "b-glasses-R": "yaw=0&tx=0.13&ty=0.48&dist=0.85",
+  "c-glasses-under-L": "yaw=-20&pitch=-20&tx=-0.13&ty=0.45&tz=0.15&dist=0.85",
+  "d-glasses-top-R": "yaw=20&pitch=30&tx=0.13&ty=0.5&tz=0.15&dist=0.85",
+  "e-temple-L": "yaw=-70&tx=-0.2&ty=0.5&tz=0.05&dist=0.95",
+  "f-temple-R": "yaw=70&tx=0.2&ty=0.5&tz=0.05&dist=0.95",
+  "g-ear-front-L": "yaw=-55&tx=-0.27&ty=0.4&tz=-0.05&dist=0.95",
+  "h-ear-front-R": "yaw=55&tx=0.27&ty=0.4&tz=-0.05&dist=0.95",
+  "i-hairline": "yaw=0&tx=0&ty=0.64&dist=1.1",
+  "j-strings": "yaw=0&tx=0&ty=-0.25&dist=1.5",
+  "k-hoodie-hem": "yaw=20&tx=0&ty=-0.6&dist=2.6",
+  "l-hem-under": "yaw=0&pitch=-40&tx=0&ty=-0.65&dist=3.2",
+  "m-neck": "yaw=0&tx=0&ty=0.02&dist=1.3",
+  "n-mouth-corner": "yaw=-35&tx=-0.12&ty=0.26&tz=0.15&dist=0.75",
+  "o-hair-top": "yaw=20&pitch=20&tx=0&ty=0.8&dist=1.7",
+  "p-hair-back": "yaw=180&tx=0&ty=0.4&dist=1.9"
+}

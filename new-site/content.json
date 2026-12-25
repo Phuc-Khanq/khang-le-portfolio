@@ -1,0 +1,963 @@
+{
+  "_readme": "Everything a visitor reads on the new site, and every song, lives in this file. Change the words, save, reload the page: no build needed for text. Fields that start with _ are notes for you and never show on the site. Keep it plain text, no HTML.",
+  "site": {
+    "artistName": "khxngLX",
+    "givenName": "Khang Le",
+    "tagline": "artist, producer, engineer",
+    "description": "khxngLX (Khang Le), released as Khuc Phang: artist, producer and engineer. Hip hop, indie, experimental. Moody, atmospheric, introspective.",
+    "email": "",
+    "phone": "",
+    "_releasedAs": "The name your songs are released under on Spotify, Apple Music and YouTube. Shown next to the platform links so visitors know what they will find there.",
+    "releasedAs": "Khuc Phang"
+  },
+  "_social": "Where else people can find you. Shown at the end of the home page and on the contact sticker. Leave a url empty to hide that row.",
+  "social": [
+    {
+      "platform": "instagram",
+      "handle": "@dr.khxng",
+      "url": "https://www.instagram.com/dr.khxng/"
+    },
+    {
+      "platform": "spotify",
+      "handle": "Khuc Phang",
+      "url": "https://open.spotify.com/artist/57O58Km3F6uAFfcTn8QVJH"
+    },
+    {
+      "platform": "apple music",
+      "handle": "Khuc Phang",
+      "url": "https://music.apple.com/us/artist/khuc-phang/1776998509"
+    },
+    {
+      "platform": "youtube",
+      "handle": "@khxngLX",
+      "url": "https://www.youtube.com/@khxngLX"
+    }
+  ],
+  "_home": "The first screen and the end of the home page. featured is the song the big play button opens (a song's slug from the list below).",
+  "home": {
+    "title": "i'm khang",
+    "intro": "Khang Le, making music as khxngLX. Artist, producer and engineer working in hip hop, indie and whatever sits between them.",
+    "note": "my résumé is on my face, scroll",
+    "dragNote": "drag to turn me",
+    "zoomNote": "scroll up or pinch to get closer",
+    "zoomOutNote": "scroll down to step back",
+    "zoomNoteTouch": "pinch to get closer",
+    "zoomOutNoteTouch": "swipe up to step back",
+    "featured": "gia-di",
+    "playLabel": "Play Già Đi",
+    "outro": {
+      "title": "Now come and listen",
+      "text": "Every song I've put out hangs in the next room as a CD. Pick one and it plays.",
+      "button": "Walk into the museum"
+    }
+  },
+  "_head": "The 3D head on the home page. file is your own model (a .glb file in media/head/), for example \"media/head/khang.glb\". Leave it empty to use the stand-in head. turn spins it if it faces the wrong way (degrees), lift moves it up or down (in head heights, try 0.1), scale makes it bigger or smaller (1 is normal).",
+  "head": {
+    "file": "",
+    "turn": 0,
+    "lift": 0,
+    "scale": 1
+  },
+  "_mascot": "Your mascot figure: the statue in the middle of the museum (and soon the home portrait). Change any colour here (hex codes) and reload; nothing needs rebuilding. hoodie and shorts swap well: black hoodie with white shorts, or white hoodie with black shorts.",
+  "mascot": {
+    "colors": {
+      "skin": "#f1e9df",
+      "hair": "#151414",
+      "hoodie": "#1c1c1e",
+      "shorts": "#efede8",
+      "bow": "#c41e2a",
+      "shoes": "#c41e2a",
+      "socks": "#f3f1ec",
+      "prosthetic": "#2448d8",
+      "lens": "#1f3cc9",
+      "star": "#fbfbfa",
+      "pendant": "#c41e2a",
+      "metal": "#d8dce2"
+    }
+  },
+  "_stickers": "One sticker per line of your résumé, in the order the camera visits them. spot is where it sits on your face: forehead, forehead-left, forehead-right, temple-left, temple-right, cheekbone-left, cheekbone-right, cheek-left, cheek-right, nose, chin, jaw-left, jaw-right, ear-left, ear-right, neck, chest (left and right as people see you). style is how it looks: word, label, cover, badge, stamp, tape or icon. Everything from period down is the text shown next to the sticker. note is the red-pen handwriting. Set stop to false for a sticker the camera doesn't visit. A cover sticker can show one song's cover with \"song\": its slug; \"tag\": false leaves off the title strip. zoom (optional) frames that sticker wider (0.5) or closer (1.5) when the camera visits it.",
+  "stickers": [
+    {
+      "id": "khxnglx",
+      "spot": "forehead",
+      "style": "word",
+      "text": "khxngLX",
+      "color": "ink",
+      "size": 0.55,
+      "angle": -3,
+      "stop": false
+    },
+    {
+      "id": "released-as",
+      "spot": "chest",
+      "style": "label",
+      "text": "Khuc Phang",
+      "color": "red",
+      "size": 1.05,
+      "angle": 4,
+      "period": "2024 to now",
+      "title": "Released as Khuc Phang",
+      "subtitle": "on Spotify, Apple Music and YouTube",
+      "lines": [
+        "Every song on this site is out under the name Khuc Phang.",
+        "khxngLX is the name I go by now."
+      ],
+      "note": "same guy",
+      "links": [
+        {
+          "label": "Spotify",
+          "url": "https://open.spotify.com/artist/57O58Km3F6uAFfcTn8QVJH"
+        },
+        {
+          "label": "Apple Music",
+          "url": "https://music.apple.com/us/artist/khuc-phang/1776998509"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@khxngLX"
+        }
+      ],
+      "frameWith": "face"
+    },
+    {
+      "id": "thuong-hai-hoa-le",
+      "spot": "cheek-right",
+      "style": "cover",
+      "release": "thuong-hai-hoa-le",
+      "text": "thượng hải hoa lệ",
+      "color": "release",
+      "size": 1,
+      "angle": 7,
+      "period": "2024",
+      "title": "thượng hải hoa lệ",
+      "subtitle": "single, with under the maple tree",
+      "lines": [
+        "Released 28 October 2024."
+      ],
+      "note": "the single",
+      "links": [
+        {
+          "label": "Spotify",
+          "url": "https://open.spotify.com/album/39GvuXSnyTMGEg4le9piNP"
+        },
+        {
+          "label": "Apple Music",
+          "url": "https://music.apple.com/us/album/1777141770"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=aFbwzJrrcgo"
+        }
+      ]
+    },
+    {
+      "id": "518",
+      "spot": "cheek-left",
+      "style": "cover",
+      "release": "518",
+      "text": "518",
+      "color": "release",
+      "size": 1.05,
+      "angle": -8,
+      "period": "2025",
+      "title": "518",
+      "subtitle": "album, 14 tracks, with nlb",
+      "lines": [
+        "Released 11 November 2025, exclusively licensed to MMusic Records.",
+        "With Kriss Ngo, element50, Minh Đạt and under the maple tree."
+      ],
+      "note": "14 tracks",
+      "links": [
+        {
+          "label": "Spotify",
+          "url": "https://open.spotify.com/album/3UE0yRWZ8tinlcHt05vlOT"
+        },
+        {
+          "label": "Apple Music",
+          "url": "https://music.apple.com/us/album/518/1850491068"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/playlist?list=OLAK5uy_nWHwEU-uLo2liNgLa9Q7-nK2pLVItkDEw"
+        }
+      ]
+    },
+    {
+      "id": "producer",
+      "spot": "jaw-right",
+      "style": "badge",
+      "text": "producer · engineer",
+      "color": "ink",
+      "size": 0.95,
+      "angle": 12,
+      "period": "every release",
+      "title": "Producer and engineer",
+      "subtitle": "beats, arrangement, sound design, recording, mixing",
+      "lines": [
+        "Sample-led, atmospheric production.",
+        "Self-engineered throughout."
+      ],
+      "note": "self-engineered",
+      "links": []
+    },
+    {
+      "id": "songwriter",
+      "spot": "side-left",
+      "style": "icon",
+      "icon": "mic",
+      "text": "artist & songwriter",
+      "color": "red",
+      "size": 0.85,
+      "angle": -6,
+      "period": "every release",
+      "title": "Artist and songwriter",
+      "subtitle": "writing, topline, vocals, rap",
+      "lines": [
+        "Hip hop, indie, experimental.",
+        "Every song starts with a feeling and the details turn into atmosphere."
+      ],
+      "note": "writing + vocals",
+      "links": []
+    },
+    {
+      "id": "uf",
+      "spot": "jaw-left",
+      "style": "stamp",
+      "text": "University of Florida",
+      "color": "ink",
+      "size": 0.82,
+      "angle": -10,
+      "period": "education",
+      "title": "University of Florida",
+      "subtitle": "",
+      "lines": [],
+      "note": "",
+      "links": []
+    },
+    {
+      "id": "contact",
+      "spot": "neck",
+      "style": "tape",
+      "text": "@dr.khxng",
+      "color": "ink",
+      "size": 1,
+      "angle": -6,
+      "period": "now",
+      "title": "Say hi",
+      "subtitle": "Instagram @dr.khxng",
+      "lines": [
+        "Open to collaborations with artists and producers who understand the vision."
+      ],
+      "note": "dm me",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/dr.khxng/"
+        },
+        {
+          "label": "Email",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "cover-gia-di",
+      "spot": "nose",
+      "style": "cover",
+      "song": "gia-di",
+      "release": "518",
+      "text": "Già Đi",
+      "tag": false,
+      "size": 0.5,
+      "angle": 8,
+      "stop": false
+    },
+    {
+      "id": "cover-ca-phe",
+      "spot": "chin",
+      "style": "cover",
+      "song": "ca-phe",
+      "release": "518",
+      "text": "Cà Phê",
+      "tag": false,
+      "size": 0.56,
+      "angle": -6,
+      "stop": false
+    },
+    {
+      "id": "cover-lights-out-freestyle",
+      "spot": "side-right",
+      "style": "cover",
+      "song": "lights-out-freestyle",
+      "release": "518",
+      "text": "Lights Out Freestyle",
+      "tag": false,
+      "size": 0.62,
+      "angle": 10,
+      "stop": false
+    },
+    {
+      "id": "cover-noi-khong-nghe",
+      "spot": "forehead-right",
+      "style": "cover",
+      "song": "noi-khong-nghe",
+      "release": "518",
+      "text": "Nói Không Nghe",
+      "tag": false,
+      "size": 0.5,
+      "angle": 12,
+      "stop": false
+    },
+    {
+      "id": "cover-hat-cat",
+      "spot": "neck-left",
+      "style": "cover",
+      "song": "hat-cat",
+      "release": "518",
+      "text": "Hạt Cát",
+      "tag": false,
+      "size": 0.5,
+      "angle": -14,
+      "stop": false
+    }
+  ],
+  "_works": "The museum page. walkingPast sits above the release name at the bottom; play is the link under it that plays the release's first song; hint and hintTouch are the two small lines at the bottom right (mouse and touch screens).",
+  "works": {
+    "title": "Works",
+    "intro": "Every song I've released, hung up as a CD.",
+    "walkingPast": "You are walking past",
+    "hint": [
+      "Scroll or drag to walk round",
+      "Click a CD to listen"
+    ],
+    "hintTouch": [
+      "Swipe to walk round",
+      "Tap a CD to listen"
+    ],
+    "listen": "Listen",
+    "play": "Play the release"
+  },
+  "_releases": "Your releases, newest first. id is a short name the songs point to. color is the release's own colour, taken from its cover: the site uses it as a second ink next to the red. The links are the release on each platform. released is the release date (year-month-day). rights is the ℗ line printed on the release, if you want it shown. coverSong is the song whose cover stands for the whole release (on stickers and title cards).",
+  "releases": [
+    {
+      "id": "518",
+      "title": "518",
+      "type": "album",
+      "year": 2025,
+      "released": "2025-11-11",
+      "with": "nlb",
+      "color": "#00a302",
+      "spotify": "https://open.spotify.com/album/3UE0yRWZ8tinlcHt05vlOT",
+      "apple": "https://music.apple.com/us/album/518/1850491068",
+      "youtube": "https://www.youtube.com/playlist?list=OLAK5uy_nWHwEU-uLo2liNgLa9Q7-nK2pLVItkDEw",
+      "rights": "℗ 2025 Khuc Phang, nlb, exclusively licensed to MMusic Records",
+      "coverSong": "nam-muoi-tam"
+    },
+    {
+      "id": "thuong-hai-hoa-le",
+      "title": "thượng hải hoa lệ",
+      "type": "single",
+      "year": 2024,
+      "released": "2024-10-28",
+      "with": "",
+      "color": "#c1211e",
+      "spotify": "https://open.spotify.com/album/39GvuXSnyTMGEg4le9piNP",
+      "apple": "https://music.apple.com/us/album/1777141770",
+      "youtube": "https://www.youtube.com/watch?v=aFbwzJrrcgo",
+      "rights": "",
+      "coverSong": "thuong-hai-hoa-le"
+    }
+  ],
+  "_songs": "Every song on the site, in the order the wall shows them. slug is the page address (lowercase, numbers, hyphens). release must match a release id above. youtube is the video id: the part after watch?v= in a YouTube link. img is a photo from artwork/; swap any of them freely. feat and length are optional. credits is who did what on the song — copied from Apple Music's credits in Nov 2026; change them freely. lyrics, notes and gear are empty until you add them, and each part of the song page only appears once it has something in it: lyrics is the words (a blank line between verses), notes is anything you want to say about the song, gear is a list of what you used. cover.focus (optional) moves the square crop of the cover: [percent from the left, percent from the top], default [50, 50]. start (optional) is the second the song starts at when its CD opens.",
+  "songs": [
+    {
+      "slug": "nam-muoi-tam",
+      "title": "Năm Mười Tám (intro)",
+      "release": "518",
+      "track": 1,
+      "feat": "",
+      "length": "1:12",
+      "img": "cover-nam-muoi-tam",
+      "youtube": "w94WJz-t3Fs",
+      "spotify": "https://open.spotify.com/track/6GzGb2t2wzjSJiqSlc4kOU",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491082",
+      "credits": [
+        {
+          "role": "keyboards",
+          "name": "Khuc Phang"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "producer",
+          "name": "Khuc Phang"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "gia-di",
+      "title": "Già Đi",
+      "release": "518",
+      "track": 2,
+      "feat": "Kriss Ngo",
+      "length": "3:06",
+      "img": "cover-gia-di",
+      "youtube": "Wv7LUpoUMrM",
+      "spotify": "https://open.spotify.com/track/3nds8gDjm5w2LNJJWw493v",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491086",
+      "credits": [
+        {
+          "role": "vocals",
+          "name": "Nham Anh"
+        },
+        {
+          "role": "keyboards",
+          "name": "nlb"
+        },
+        {
+          "role": "keyboards",
+          "name": "Kriss Ngo"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "composer",
+          "name": "Ngô Võ Minh Tú"
+        },
+        {
+          "role": "producer",
+          "name": "nlb"
+        },
+        {
+          "role": "producer",
+          "name": "Kriss Ngo"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          42,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "hat-cat",
+      "title": "Hạt Cát",
+      "release": "518",
+      "track": 3,
+      "feat": "",
+      "length": "3:12",
+      "img": "cover-hat-cat",
+      "youtube": "ZD-LGLygIRk",
+      "spotify": "https://open.spotify.com/track/1sk3ESAS5A232JcKNvCo9u",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491239",
+      "credits": [
+        {
+          "role": "performer",
+          "name": "Khuc Phang"
+        },
+        {
+          "role": "keyboards",
+          "name": "nlb"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "producer",
+          "name": "nlb"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          60,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "ye",
+      "title": "Ye (interlude)",
+      "release": "518",
+      "track": 4,
+      "feat": "",
+      "length": "0:50",
+      "img": "cover-ye",
+      "youtube": "hd0buPPIIYM",
+      "spotify": "https://open.spotify.com/track/0X5cFwO0cvt4R7CriFS71c",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491243",
+      "credits": [
+        {
+          "role": "keyboards",
+          "name": "Khuc Phang"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "producer",
+          "name": "Khuc Phang"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "thuong-hai-hoa-le-2025",
+      "title": "Thượng Hải Hoa Lệ (2025 version)",
+      "release": "518",
+      "track": 5,
+      "feat": "under the maple tree",
+      "length": "3:34",
+      "img": "cover-thuong-hai-hoa-le-2025",
+      "youtube": "id8RdtHyoN8",
+      "spotify": "https://open.spotify.com/track/2yXfNekX9gZLUm3ofGrtjz",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491245",
+      "credits": [
+        {
+          "role": "keyboards",
+          "name": "under the maple tree"
+        },
+        {
+          "role": "songwriter",
+          "name": "under the maple tree"
+        },
+        {
+          "role": "songwriter",
+          "name": "Lê Quang Phúc Khang"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          42,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "nho-de-quen",
+      "title": "Nhớ Để Quên",
+      "release": "518",
+      "track": 6,
+      "feat": "element50",
+      "length": "3:31",
+      "img": "cover-nho-de-quen",
+      "youtube": "_znDyOLcegM",
+      "spotify": "https://open.spotify.com/track/2Rg0Hferrve5REmg4tpNXH",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491248",
+      "credits": [
+        {
+          "role": "performer",
+          "name": "Khuc Phang"
+        },
+        {
+          "role": "keyboards",
+          "name": "nlb"
+        },
+        {
+          "role": "keyboards",
+          "name": "element50"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "producer",
+          "name": "nlb"
+        },
+        {
+          "role": "producer",
+          "name": "element50"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          45,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "ca-phe",
+      "title": "Cà Phê",
+      "release": "518",
+      "track": 7,
+      "feat": "",
+      "length": "3:20",
+      "img": "cover-ca-phe",
+      "youtube": "La9GK0LhyyQ",
+      "spotify": "https://open.spotify.com/track/19TXWZXB1kFYk2DBHgAy0l",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491249",
+      "credits": [
+        {
+          "role": "performer",
+          "name": "Khuc Phang"
+        },
+        {
+          "role": "keyboards",
+          "name": "nlb"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "producer",
+          "name": "nlb"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          45,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "gui-thu-cho-em",
+      "title": "gửi Thư cho em",
+      "release": "518",
+      "track": 8,
+      "feat": "Minh Đạt",
+      "length": "3:32",
+      "img": "cover-gui-thu-cho-em",
+      "youtube": "pE81gNYayKA",
+      "spotify": "https://open.spotify.com/track/1aDBkr3iKsv98BRXuulHSO",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491250",
+      "credits": [
+        {
+          "role": "performer",
+          "name": "Khuc Phang"
+        },
+        {
+          "role": "keyboards",
+          "name": "nlb"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "producer",
+          "name": "nlb"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          45,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "life-goes-on",
+      "title": "Life Goes On (interlude)",
+      "release": "518",
+      "track": 9,
+      "feat": "",
+      "length": "2:56",
+      "img": "cover-life-goes-on",
+      "youtube": "cNmQT2jNDEQ",
+      "spotify": "https://open.spotify.com/track/4skN8OGknOLvVsoiCQRDd0",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491252",
+      "credits": [
+        {
+          "role": "performer",
+          "name": "Khuc Phang"
+        },
+        {
+          "role": "keyboards",
+          "name": "nlb"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "producer",
+          "name": "nlb"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          40,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "noi-khong-nghe",
+      "title": "Nói Không Nghe",
+      "release": "518",
+      "track": 10,
+      "feat": "",
+      "length": "2:48",
+      "img": "cover-noi-khong-nghe",
+      "youtube": "TgSIgZUAkiQ",
+      "spotify": "https://open.spotify.com/track/0X0NZgfCUp6P9FR2X6Na8t",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491255",
+      "credits": [
+        {
+          "role": "performer",
+          "name": "Khuc Phang"
+        },
+        {
+          "role": "keyboards",
+          "name": "nlb"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "producer",
+          "name": "nlb"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "lights-out-freestyle",
+      "title": "Lights Out Freestyle",
+      "release": "518",
+      "track": 11,
+      "feat": "",
+      "length": "2:03",
+      "img": "cover-lights-out-freestyle",
+      "youtube": "QhpYIFs4_X0",
+      "spotify": "https://open.spotify.com/track/5JHammga9J5Tt1AHpfvYOB",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491256",
+      "credits": [
+        {
+          "role": "performer",
+          "name": "Khuc Phang"
+        },
+        {
+          "role": "keyboards",
+          "name": "nlb"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "producer",
+          "name": "nlb"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "cu-di-tim",
+      "title": "Cứ Đi Tìm",
+      "release": "518",
+      "track": 12,
+      "feat": "",
+      "length": "2:51",
+      "img": "cover-cu-di-tim",
+      "youtube": "ctGsYy06NVM",
+      "spotify": "https://open.spotify.com/track/6jSB2yLuSKdpE05KIrr6qi",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491259",
+      "credits": [
+        {
+          "role": "performer",
+          "name": "Khuc Phang"
+        },
+        {
+          "role": "keyboards",
+          "name": "nlb"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "producer",
+          "name": "nlb"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          58,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "mai-la-anh-cua-em",
+      "title": "Mãi Là Anh Của Em",
+      "release": "518",
+      "track": 13,
+      "feat": "",
+      "length": "3:12",
+      "img": "cover-mai-la-anh-cua-em",
+      "youtube": "sT2n7VUiYus",
+      "spotify": "https://open.spotify.com/track/7Datj10Ol8IhWm7whYiJml",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491260",
+      "credits": [
+        {
+          "role": "performer",
+          "name": "Khuc Phang"
+        },
+        {
+          "role": "keyboards",
+          "name": "nlb"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "producer",
+          "name": "nlb"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          32,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "anhtunoisang",
+      "title": "AnhTuNoiSang",
+      "release": "518",
+      "track": 14,
+      "feat": "Kriss Ngo",
+      "length": "3:05",
+      "img": "cover-anhtunoisang",
+      "youtube": "AWgU6zhfVAY",
+      "spotify": "https://open.spotify.com/track/1lubuyoXSCadlCWM4hI3nz",
+      "apple": "https://music.apple.com/us/album/518/1850491068?i=1850491267",
+      "credits": [
+        {
+          "role": "performer",
+          "name": "Khuc Phang"
+        },
+        {
+          "role": "keyboards",
+          "name": "nlb"
+        },
+        {
+          "role": "keyboards",
+          "name": "Kriss Ngo"
+        },
+        {
+          "role": "composer, lyrics",
+          "name": "Lê Quang Phúc Khang"
+        },
+        {
+          "role": "producer",
+          "name": "nlb"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          55,
+          50
+        ]
+      }
+    },
+    {
+      "slug": "thuong-hai-hoa-le",
+      "title": "thượng hải hoa lệ",
+      "release": "thuong-hai-hoa-le",
+      "track": 1,
+      "feat": "under the maple tree",
+      "length": "3:49",
+      "img": "cover-thuong-hai-hoa-le",
+      "youtube": "aFbwzJrrcgo",
+      "spotify": "https://open.spotify.com/track/7hLmAaRVwFdXDi9o1ijQaw",
+      "apple": "https://music.apple.com/us/album/1777141770?i=1777141771",
+      "credits": [
+        {
+          "role": "songwriter",
+          "name": "under the maple tree"
+        },
+        {
+          "role": "songwriter",
+          "name": "Lê Quang Phúc Khang"
+        }
+      ],
+      "lyrics": "",
+      "notes": "",
+      "gear": [],
+      "cover": {
+        "focus": [
+          62,
+          50
+        ]
+      }
+    }
+  ]
+}

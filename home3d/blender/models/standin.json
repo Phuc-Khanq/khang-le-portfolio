@@ -1,0 +1,416 @@
+{
+  "_readme": "Stand-in model for the home scene: the old code-made mascot, used only to prove the pipeline until the generated model arrives. Coordinates are the model's own glTF units (y up, facing +z).",
+  "glb": "../in/standin.glb",
+  "scale": 1.1,
+  "eyeLine": [
+    0,
+    1.648,
+    0.138
+  ],
+  "headCenter": [
+    0,
+    1.6,
+    0
+  ],
+  "eye": {
+    "join": [
+      "eye_open",
+      "pupil"
+    ],
+    "pivot": "eye_open"
+  },
+  "rename": {
+    "eye_lens": "lens"
+  },
+  "parts": {
+    "skin": "skin",
+    "hair": "hair",
+    "shirt": "hoodie"
+  },
+  "stickerBase": 0.083,
+  "grow": {
+    "face": 1.15,
+    "shirt": 1.3
+  },
+  "spots": {
+    "forehead": {
+      "p": [
+        0.02,
+        1.84,
+        0.17
+      ],
+      "c": [
+        0,
+        1.66,
+        0
+      ],
+      "on": "hair"
+    },
+    "forehead-left": {
+      "p": [
+        -0.16,
+        1.85,
+        0.12
+      ],
+      "c": [
+        0,
+        1.66,
+        0
+      ],
+      "on": "hair"
+    },
+    "forehead-right": {
+      "p": [
+        0.16,
+        1.85,
+        0.12
+      ],
+      "c": [
+        0,
+        1.66,
+        0
+      ],
+      "on": "hair"
+    },
+    "temple-left": {
+      "p": [
+        -0.29,
+        1.75,
+        0.05
+      ],
+      "c": [
+        0,
+        1.72,
+        0
+      ],
+      "on": "hair"
+    },
+    "temple-right": {
+      "p": [
+        0.29,
+        1.75,
+        0.05
+      ],
+      "c": [
+        0,
+        1.72,
+        0
+      ],
+      "on": "hair"
+    },
+    "cheekbone-left": {
+      "p": [
+        -0.24,
+        1.575,
+        0.09
+      ],
+      "c": [
+        0,
+        1.6,
+        0
+      ]
+    },
+    "cheekbone-right": {
+      "p": [
+        0.24,
+        1.575,
+        0.09
+      ],
+      "c": [
+        0,
+        1.6,
+        0
+      ]
+    },
+    "cheek-left": {
+      "p": [
+        -0.135,
+        1.492,
+        0.15
+      ],
+      "c": [
+        0,
+        1.55,
+        0
+      ]
+    },
+    "cheek-right": {
+      "p": [
+        0.135,
+        1.492,
+        0.15
+      ],
+      "c": [
+        0,
+        1.55,
+        0
+      ]
+    },
+    "chin": {
+      "p": [
+        0,
+        1.418,
+        0.12
+      ],
+      "c": [
+        0,
+        1.6,
+        0
+      ]
+    },
+    "jaw-left": {
+      "p": [
+        -0.215,
+        1.445,
+        0.05
+      ],
+      "c": [
+        0,
+        1.55,
+        0
+      ]
+    },
+    "jaw-right": {
+      "p": [
+        0.215,
+        1.445,
+        0.05
+      ],
+      "c": [
+        0,
+        1.55,
+        0
+      ]
+    },
+    "ear-left": {
+      "p": [
+        -0.3,
+        1.575,
+        -0.01
+      ],
+      "c": [
+        0,
+        1.575,
+        0
+      ]
+    },
+    "ear-right": {
+      "p": [
+        0.3,
+        1.575,
+        -0.01
+      ],
+      "c": [
+        0,
+        1.575,
+        0
+      ]
+    },
+    "neck": {
+      "p": [
+        0.11,
+        1.22,
+        0.16
+      ],
+      "c": [
+        0,
+        1.05,
+        -0.02
+      ],
+      "on": "shirt"
+    },
+    "chest": {
+      "p": [
+        -0.11,
+        1.07,
+        0.17
+      ],
+      "c": [
+        0,
+        1.05,
+        -0.02
+      ],
+      "on": "shirt"
+    },
+    "chest-right": {
+      "p": [
+        0.11,
+        1.07,
+        0.17
+      ],
+      "c": [
+        0,
+        1.05,
+        -0.02
+      ],
+      "on": "shirt"
+    },
+    "sleeve-left": {
+      "p": [
+        -0.29,
+        1.05,
+        0.08
+      ],
+      "c": [
+        -0.2,
+        1.05,
+        -0.02
+      ],
+      "on": "shirt"
+    },
+    "sleeve-right": {
+      "p": [
+        0.29,
+        1.05,
+        0.08
+      ],
+      "c": [
+        0.2,
+        1.05,
+        -0.02
+      ],
+      "on": "shirt"
+    },
+    "nose": {
+      "p": [
+        -0.3,
+        1.0,
+        0.07
+      ],
+      "c": [
+        -0.2,
+        1.0,
+        -0.02
+      ],
+      "on": "shirt"
+    },
+    "pocket": {
+      "p": [
+        0,
+        0.91,
+        0.18
+      ],
+      "c": [
+        0,
+        0.91,
+        0
+      ],
+      "on": "shirt"
+    },
+    "hood": {
+      "p": [
+        0,
+        1.3,
+        -0.22
+      ],
+      "c": [
+        0,
+        1.3,
+        0
+      ],
+      "on": "shirt"
+    }
+  },
+  "colors": {
+    "skin": "#f1e9df",
+    "hair": "#151414",
+    "hoodie": "#1c1c1e",
+    "shorts": "#efede8",
+    "bow": "#c41e2a",
+    "shoes": "#c41e2a",
+    "socks": "#f3f1ec",
+    "prosthetic": "#2448d8",
+    "lens": "#1f3cc9",
+    "star": "#fbfbfa",
+    "pendant": "#c41e2a",
+    "metal": "#d8dce2"
+  },
+  "materials": {
+    "skin": {
+      "color": "skin",
+      "roughness": 0.52,
+      "sheen": 0.3
+    },
+    "leg": {
+      "color": "skin",
+      "roughness": 0.52
+    },
+    "mouth": {
+      "color": "#3a2424",
+      "roughness": 0.6
+    },
+    "hair": {
+      "color": "hair",
+      "roughness": 0.42,
+      "coat": 0.25,
+      "coatRoughness": 0.5
+    },
+    "hoodie": {
+      "color": "hoodie",
+      "roughness": 0.9,
+      "sheen": 0.4
+    },
+    "bow": {
+      "color": "bow",
+      "roughness": 0.6,
+      "sheen": 0.6
+    },
+    "shorts": {
+      "color": "shorts",
+      "roughness": 0.9,
+      "sheen": 0.5
+    },
+    "socks": {
+      "color": "socks",
+      "roughness": 0.9,
+      "sheen": 0.5
+    },
+    "shoes": {
+      "color": "shoes",
+      "roughness": 0.42,
+      "coat": 0.5,
+      "coatRoughness": 0.3
+    },
+    "prosthetic": {
+      "color": "prosthetic",
+      "metallic": 0.75,
+      "roughness": 0.28,
+      "coat": 0.6
+    },
+    "chain": {
+      "color": "metal",
+      "metallic": 1.0,
+      "roughness": 0.22
+    },
+    "earrings": {
+      "color": "metal",
+      "metallic": 1.0,
+      "roughness": 0.22
+    },
+    "pendant": {
+      "color": "pendant",
+      "roughness": 0.25,
+      "coat": 1.0
+    },
+    "star": {
+      "color": "star",
+      "roughness": 0.35,
+      "coat": 0.6
+    },
+    "eye_open": {
+      "color": "#fbfbfa",
+      "roughness": 0.1,
+      "coat": 1.0
+    },
+    "pupil": {
+      "color": "#111111",
+      "roughness": 0.1,
+      "coat": 1.0
+    },
+    "lens": {
+      "color": "lens",
+      "roughness": 0.1,
+      "coat": 1.0
+    }
+  }
+}
